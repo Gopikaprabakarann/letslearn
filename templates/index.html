@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LetsLearn — Smart Course Recommendation for Engineering Students</title>
+  <meta name="description" content="LetsLearn helps engineering students discover the right courses and YouTube playlists based on their department, skills, and interests." />
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/landing.css" />
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo">🎓 LetsLearn</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/dashboard">Courses</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="/login" class="btn btn-outline btn-sm">Login</a>
+      <a href="/login" class="btn btn-primary btn-sm" id="getStartedBtn">Get Started</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container" style="width:100%">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Smart Learning Platform for Engineers
+      </div>
+
+      <h1 class="hero-title">
+        Choose the Right Course<br />
+        <span class="gradient-text">and Video Materials</span>
+      </h1>
+
+      <p class="hero-desc">
+        LetsLearn recommends personalized courses and YouTube playlists tailored to your department,
+        programming skills, and interests — so you learn smarter, not harder.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/login" class="btn btn-primary btn-lg">
+          🚀 Get Started Free
+        </a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">
+          See How It Works
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" data-count="20" data-suffix="+">0</div>
+          <div class="stat-label">Curated Courses</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="12" data-suffix="+">0</div>
+          <div class="stat-label">YouTube Playlists</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="8" data-suffix="+">0</div>
+          <div class="stat-label">Departments Covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="100" data-suffix="%">0</div>
+          <div class="stat-label">Free to Use</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="text-center" data-reveal>
+      <p class="hero-badge" style="justify-content:center;margin-bottom:12px;">⚡ Platform Features</p>
+      <h2 class="section-heading" style="font-size:2rem">Everything You Need to Learn Smarter</h2>
+      <p class="section-subtext" style="max-width:520px;margin:0 auto 0">
+        A complete ecosystem built specifically for engineering students to discover, learn, and track their growth.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" data-reveal data-delay="0">
+        <div class="feature-icon feature-icon-1">🤖</div>
+        <h3 class="feature-title">AI-Powered Recommendations</h3>
+        <p class="feature-text">Smart rule-based engine matches your department, programming skills, and interests to the most relevant courses and playlists.</p>
+      </div>
+      <div class="feature-card" data-reveal data-delay="80">
+        <div class="feature-icon feature-icon-2">▶️</div>
+        <h3 class="feature-title">Embedded YouTube Playlists</h3>
+        <p class="feature-text">Watch hand-picked YouTube learning playlists directly inside the platform without switching tabs or losing your flow.</p>
+      </div>
+      <div class="feature-card" data-reveal data-delay="160">
+        <div class="feature-icon feature-icon-3">🗺️</div>
+        <h3 class="feature-title">Step-by-Step Roadmaps</h3>
+        <p class="feature-text">Get a personalised learning path for your chosen domain — from beginner basics to advanced projects, laid out clearly.</p>
+      </div>
+      <div class="feature-card" data-reveal data-delay="240">
+        <div class="feature-icon feature-icon-4">📊</div>
+        <h3 class="feature-title">Progress Tracking</h3>
+        <p class="feature-text">Enroll in courses and track your completion week by week with an interactive weekly progress tracker.</p>
+      </div>
+      <div class="feature-card" data-reveal data-delay="320">
+        <div class="feature-icon feature-icon-5">🏫</div>
+        <h3 class="feature-title">Multi-Platform Courses</h3>
+        <p class="feature-text">Discover courses from Coursera, NPTEL, Udemy, and more — curated and filtered specifically for your engineering branch.</p>
+      </div>
+      <div class="feature-card" data-reveal data-delay="400">
+        <div class="feature-icon feature-icon-6">🎯</div>
+        <h3 class="feature-title">Tailored to Your Branch</h3>
+        <p class="feature-text">Whether you're in CSE, ECE, EEE, or ME — get recommendations that match your department's curriculum and career goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="text-center" data-reveal>
+      <p class="hero-badge" style="justify-content:center;margin-bottom:12px;">🔄 Simple Process</p>
+      <h2 class="section-heading" style="font-size:2rem">How LetsLearn Works</h2>
+      <p class="section-subtext" style="max-width:480px;margin:0 auto">
+        Four simple steps to get your personalised learning path in seconds.
+      </p>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="step" data-reveal data-delay="0">
+        <div class="step-num">1</div>
+        <h4 class="step-title">Create Account</h4>
+        <p class="step-text">Sign up in seconds with your name and email. No credit card required.</p>
+      </div>
+      <div class="step" data-reveal data-delay="100">
+        <div class="step-num">2</div>
+        <h4 class="step-title">Enter Your Profile</h4>
+        <p class="step-text">Tell us your department, known languages, their levels, and your interests.</p>
+      </div>
+      <div class="step" data-reveal data-delay="200">
+        <div class="step-num">3</div>
+        <h4 class="step-title">Generate Recommendations</h4>
+        <p class="step-text">Our smart engine analyses your profile and returns matching courses and playlists instantly.</p>
+      </div>
+      <div class="step" data-reveal data-delay="300">
+        <div class="step-num">4</div>
+        <h4 class="step-title">Start Learning</h4>
+        <p class="step-text">Enroll, watch, and track your progress — all in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 100px 0; background: var(--bg-dark);" id="about">
+  <div class="container">
+    <div class="section-row section-row-2" style="align-items:center;gap:60px">
+      <div data-reveal>
+        <p class="hero-badge" style="margin-bottom:16px">🌟 About LetsLearn</p>
+        <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:16px;line-height:1.2">
+          Built for Engineering<br/>Students, By Engineers
+        </h2>
+        <p style="color:var(--text-muted);line-height:1.9;margin-bottom:20px;font-size:0.95rem">
+          LetsLearn was created as a final-year mini project to solve a real problem — engineering students
+          are overwhelmed by the sheer number of online courses and have no guidance on where to start.
+        </p>
+        <p style="color:var(--text-muted);line-height:1.9;font-size:0.95rem">
+          Our platform uses a rule-based recommendation engine to match students with the most relevant
+          resources based on their unique profile, saving hours of research and helping them stay on track.
+        </p>
+        <div style="display:flex;gap:16px;margin-top:28px;flex-wrap:wrap">
+          <div class="badge badge-primary" style="padding:10px 20px;font-size:0.85rem">📘 CSE / IT / ECE</div>
+          <div class="badge badge-info"    style="padding:10px 20px;font-size:0.85rem">🎯 Skill-Based</div>
+          <div class="badge badge-success" style="padding:10px 20px;font-size:0.85rem">✅ Free Platform</div>
+        </div>
+      </div>
+      <div data-reveal data-delay="100" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card" style="text-align:center;padding:32px 20px">
+          <div style="font-size:2.5rem;margin-bottom:8px">🎓</div>
+          <div style="font-size:1.5rem;font-weight:800;color:#a78bfa">20+</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Curated Courses</div>
+        </div>
+        <div class="card" style="text-align:center;padding:32px 20px">
+          <div style="font-size:2.5rem;margin-bottom:8px">▶️</div>
+          <div style="font-size:1.5rem;font-weight:800;color:#38bdf8">12+</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">YT Playlists</div>
+        </div>
+        <div class="card" style="text-align:center;padding:32px 20px">
+          <div style="font-size:2.5rem;margin-bottom:8px">🗺️</div>
+          <div style="font-size:1.5rem;font-weight:800;color:#34d399">12</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Learning Paths</div>
+        </div>
+        <div class="card" style="text-align:center;padding:32px 20px">
+          <div style="font-size:2.5rem;margin-bottom:8px">🏫</div>
+          <div style="font-size:1.5rem;font-weight:800;color:#fbbf24">4+</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Departments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box" data-reveal>
+      <h2 class="cta-title">Ready to Start Your <span style="background:linear-gradient(135deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Learning Journey?</span></h2>
+      <p class="cta-desc">Join LetsLearn today and get personalised course recommendations tailored perfectly for your engineering career.</p>
+      <a href="/login" class="btn btn-primary btn-lg">🚀 Get Started — It's Free</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.4rem">🎓 LetsLearn</div>
+        <p>A smart course and YouTube playlist recommendation platform built for engineering students.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/dashboard">Courses</a></li>
+          <li><a href="/login">Dashboard</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Departments</h4>
+        <ul>
+          <li><a href="#">CSE / IT</a></li>
+          <li><a href="#">ECE / EEE</a></li>
+          <li><a href="#">Mechanical</a></li>
+          <li><a href="#">MCA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 LetsLearn. All rights reserved.</span>
+      <span>Built with ❤️ for Engineering Students</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/landing.js"></script>
+</body>
+</html>

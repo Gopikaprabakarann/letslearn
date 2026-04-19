@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — LetsLearn</title>
+  <meta name="description" content="Your personalised LetsLearn dashboard — browse courses, get recommendations, and track your progress." />
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body>
+
+<div id="toastContainer"></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <span>🎓</span> LetsLearn
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+
+      <div class="sidebar-item active" data-section="overview">
+        <span class="icon">🏠</span> Dashboard
+      </div>
+      <div class="sidebar-item" data-section="courses">
+        <span class="icon">📚</span> Browse Courses
+        <span class="sidebar-badge">20</span>
+      </div>
+      <div class="sidebar-item" data-section="recommendations">
+        <span class="icon">✨</span> Recommendations
+      </div>
+
+      <div class="sidebar-section-label">My Learning</div>
+
+      <div class="sidebar-item" data-section="progress">
+        <span class="icon">📊</span> My Progress
+      </div>
+
+      <div class="sidebar-section-label">Account</div>
+
+      <div class="sidebar-item" data-section="settings">
+        <span class="icon">⚙️</span> Settings
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">
+          {{ user.name[0].upper() if user else 'U' }}
+        </div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">{{ user.name if user else 'Student' }}</div>
+          <div class="sidebar-user-role">Engineering Student</div>
+        </div>
+      </div>
+      <div class="sidebar-item" id="logoutBtn" style="color:var(--danger);margin-top:4px">
+        <span class="icon">🚪</span> Logout
+      </div>
+    </div>
+
+  </aside>
+
+  <div class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h1 class="page-title" id="pageTitle">Dashboard Overview</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search courses…" />
+        </div>
+        <button class="topbar-btn" title="Notifications">
+          🔔 <span class="notif-dot"></span>
+        </button>
+        <div class="topbar-avatar" title="{{ user.name if user else 'User' }}"
+             onclick="activateSection('settings')">
+          {{ user.name[0].upper() if user else 'U' }}
+        </div>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <section id="section-overview" class="dash-section">
+
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Welcome back, {{ user.name.split()[0] if user else 'Student' }}! 👋</h2>
+            <p>Ready to continue your learning journey? Check out your recommendations or browse new courses.</p>
+            <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="activateSection('recommendations')">✨ Get Recommendations</button>
+              <button class="btn btn-outline btn-sm" onclick="activateSection('courses')">📚 Browse Courses</button>
+            </div>
+          </div>
+          <div class="welcome-graphic">🚀</div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card stat-card-1">
+            <div class="stat-card-icon">📚</div>
+            <div class="stat-card-num" id="stat-total">20</div>
+            <div class="stat-card-label">Total Courses Available</div>
+          </div>
+          <div class="stat-card stat-card-2">
+            <div class="stat-card-icon">✅</div>
+            <div class="stat-card-num" id="stat-enrolled">0</div>
+            <div class="stat-card-label">Courses Enrolled</div>
+          </div>
+          <div class="stat-card stat-card-3">
+            <div class="stat-card-icon">📈</div>
+            <div class="stat-card-num" id="stat-progress">0%</div>
+            <div class="stat-card-label">Avg. Progress</div>
+          </div>
+          <div class="stat-card stat-card-4">
+            <div class="stat-card-icon">🏆</div>
+            <div class="stat-card-num" id="stat-completed">0</div>
+            <div class="stat-card-label">Courses Completed</div>
+          </div>
+        </div>
+
+        <div class="section-row section-row-2" style="margin-bottom:24px">
+
+          <div>
+            <div class="flex justify-between items-center" style="margin-bottom:16px">
+              <div>
+                <h2 class="section-heading">🔥 Trending Courses</h2>
+                <p class="section-subtext">Highest rated picks across all departments</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="activateSection('courses')">View All</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px" id="overviewCoursesList">
+              <div class="loading-state" style="padding:24px"><div class="spinner"></div></div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="section-heading">🎯 Explore Domains</h2>
+            <p class="section-subtext">Jump straight to a recommendation for your interest</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
+              <button class="card" style="cursor:pointer;padding:20px;text-align:left;border:none"
+                      onclick="quickRecommend('AI')">
+                <div style="font-size:1.8rem;margin-bottom:8px">🤖</div>
+                <div style="font-weight:700;font-size:0.9rem">Artificial Intelligence</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">ML, DL, NLP</div>
+              </button>
+              <button class="card" style="cursor:pointer;padding:20px;text-align:left;border:none"
+                      onclick="quickRecommend('Web Development')">
+                <div style="font-size:1.8rem;margin-bottom:8px">🌐</div>
+                <div style="font-weight:700;font-size:0.9rem">Web Development</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">React, Node, Full-Stack</div>
+              </button>
+              <button class="card" style="cursor:pointer;padding:20px;text-align:left;border:none"
+                      onclick="quickRecommend('IoT')">
+                <div style="font-size:1.8rem;margin-bottom:8px">📡</div>
+                <div style="font-weight:700;font-size:0.9rem">IoT &amp; Embedded</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">Arduino, Sensors, Cloud</div>
+              </button>
+              <button class="card" style="cursor:pointer;padding:20px;text-align:left;border:none"
+                      onclick="quickRecommend('Data Science')">
+                <div style="font-size:1.8rem;margin-bottom:8px">📊</div>
+                <div style="font-weight:700;font-size:0.9rem">Data Science</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">Python, Pandas, Viz</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="section-courses" class="dash-section hidden">
+
+        <div class="flex justify-between items-center" style="margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 class="section-heading">📚 All Courses</h2>
+            <p class="section-subtext">Browse and enroll in courses across platforms</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px">
+          <button class="chip filter-chip selected" data-filter="all">All</button>
+          <button class="chip filter-chip" data-filter="python">Python</button>
+          <button class="chip filter-chip" data-filter="web development">Web Dev</button>
+          <button class="chip filter-chip" data-filter="machine learning">AI / ML</button>
+          <button class="chip filter-chip" data-filter="iot">IoT</button>
+          <button class="chip filter-chip" data-filter="networking">Networking</button>
+          <button class="chip filter-chip" data-filter="beginner">Beginner</button>
+          <button class="chip filter-chip" data-filter="advanced">Advanced</button>
+          <button class="chip filter-chip" data-filter="nptel">NPTEL</button>
+          <button class="chip filter-chip" data-filter="coursera">Coursera</button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+          <div class="loading-state"><div class="spinner"></div><p>Loading courses…</p></div>
+        </div>
+
+      </section>
+
+      <section id="section-recommendations" class="dash-section hidden">
+
+        <div style="margin-bottom:24px">
+          <h2 class="section-heading">✨ Personalised Recommendations</h2>
+          <p class="section-subtext">Fill in your profile below to get tailored course and playlist suggestions</p>
+        </div>
+
+        <div class="rec-layout">
+
+          <div class="rec-panel">
+            <h3>Your Profile</h3>
+            <p>Tell us about yourself and we'll find the best resources for you.</p>
+
+            <div class="rec-form">
+
+              <div>
+                <label for="deptSelect">🏫 Department *</label>
+                <select class="rec-select" id="deptSelect">
+                  <option value="">-- Select Department --</option>
+                  <option value="CSE">Computer Science (CSE)</option>
+                  <option value="IT">Information Technology (IT)</option>
+                  <option value="ECE">Electronics &amp; Communication (ECE)</option>
+                  <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                  <option value="ME">Mechanical Engineering (ME)</option>
+                  <option value="MCA">MCA</option>
+                </select>
+              </div>
+
+              <div>
+                <label>💻 Programming Languages &amp; Levels *</label>
+                <div id="langList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px">
+                  <div class="lang-row" id="lang-row-1">
+                    <select class="rec-select lang-select">
+                      <option>Python</option>
+                      <option>JavaScript</option>
+                      <option>C</option>
+                      <option>C++</option>
+                      <option>Java</option>
+                      <option>Kotlin</option>
+                      <option>SQL</option>
+                      <option>MATLAB</option>
+                      <option>R</option>
+                      <option>Go</option>
+                      <option>HTML/CSS</option>
+                    </select>
+                    <select class="rec-select level-select">
+                      <option>Beginner</option>
+                      <option>Intermediate</option>
+                      <option>Advanced</option>
+                    </select>
+                    <div style="width:36px"></div>
+                  </div>
+                </div>
+                <button class="add-lang-btn" id="addLangBtn">+ Add Language</button>
+              </div>
+
+              <div>
+                <label>🎯 Interests * <span style="font-size:0.75rem;font-weight:400;color:var(--text-muted)">(select all that apply)</span></label>
+                <div class="chips-wrap">
+                  <span class="chip interest-chip" data-interest="AI">🤖 AI / ML</span>
+                  <span class="chip interest-chip" data-interest="Web Development">🌐 Web Dev</span>
+                  <span class="chip interest-chip" data-interest="Data Science">📊 Data Science</span>
+                  <span class="chip interest-chip" data-interest="IoT">📡 IoT</span>
+                  <span class="chip interest-chip" data-interest="Cybersecurity">🔐 Cybersecurity</span>
+                  <span class="chip interest-chip" data-interest="Networking">🔗 Networking</span>
+                  <span class="chip interest-chip" data-interest="Mobile Development">📱 Mobile Dev</span>
+                  <span class="chip interest-chip" data-interest="Cloud Computing">☁️ Cloud</span>
+                  <span class="chip interest-chip" data-interest="Embedded Systems">🔧 Embedded</span>
+                  <span class="chip interest-chip" data-interest="Robotics">🤖 Robotics</span>
+                  <span class="chip interest-chip" data-interest="Competitive Programming">🏆 CP</span>
+                  <span class="chip interest-chip" data-interest="Software Engineering">🏗️ SWE</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="skillsInput">🛠️ Additional Skills <span style="font-size:0.75rem;font-weight:400;color:var(--text-muted)">(optional)</span></label>
+                <input type="text" class="rec-input" id="skillsInput"
+                       placeholder="e.g. SQL, Arduino, TensorFlow" />
+              </div>
+
+              <div>
+                <label for="prefType">📌 Preferred Learning Type</label>
+                <select class="rec-select" id="prefType">
+                  <option value="Both">Both Courses &amp; YouTube</option>
+                  <option value="Courses">Courses Only</option>
+                  <option value="YouTube">YouTube Only</option>
+                </select>
+              </div>
+
+              <button class="btn-generate" id="generateBtn">
+                ✨ Generate Recommendation
+              </button>
+            </div>
+          </div>
+
+          <div id="recResults">
+            <div class="rec-placeholder">
+              <div class="placeholder-icon">🎯</div>
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Your Recommendations Will Appear Here</h3>
+              <p>Fill in your profile on the left and click "Generate Recommendation" to get personalised courses, YouTube playlists, and a learning roadmap.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section id="section-progress" class="dash-section hidden">
+
+        <div class="flex justify-between items-center" style="margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 class="section-heading">📊 My Course Progress</h2>
+            <p class="section-subtext">Track your weekly learning journey — check off each week as you complete it</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="activateSection('courses')">+ Enroll More</button>
+        </div>
+
+        <div class="progress-list" id="progressList">
+          <div class="loading-state"><div class="spinner"></div><p>Loading progress…</p></div>
+        </div>
+
+      </section>
+
+      <section id="section-settings" class="dash-section hidden">
+
+        <div style="margin-bottom:24px">
+          <h2 class="section-heading">⚙️ Settings</h2>
+          <p class="section-subtext">Manage your account</p>
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="settings-card">
+            <h3>👤 Profile Information</h3>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:16px;background:rgba(255,255,255,0.04);border-radius:12px">
+              <div class="topbar-avatar" style="width:56px;height:56px;font-size:1.2rem;flex-shrink:0">
+                {{ user.name[0].upper() if user else 'U' }}
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:1rem">{{ user.name if user else 'Student' }}</div>
+                <div style="color:var(--text-muted);font-size:0.82rem">{{ user.email if user else 'student@example.com' }}</div>
+                <div class="badge badge-success" style="margin-top:6px;font-size:0.72rem">Engineering Student</div>
+              </div>
+            </div>
+            <div class="setting-item">
+              <div>
+                <div class="setting-label">Full Name</div>
+                <div class="setting-desc">{{ user.name if user else '—' }}</div>
+              </div>
+            </div>
+            <div class="setting-item">
+              <div>
+                <div class="setting-label">Email Address</div>
+                <div class="setting-desc">{{ user.email if user else '—' }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card settings-card-full">
+            <h3>🚨 Account Actions</h3>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px">
+              <button class="btn" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);padding:8px 18px;font-size:0.82rem;border-radius:50px;cursor:pointer"
+                      onclick="if(confirm('Are you sure you want to logout?')) window.location.href='/logout'">
+                🚪 Logout
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/recommendations.js"></script>
+<script>
+async function loadOverviewCourses() {
+  const list = document.getElementById('overviewCoursesList');
+  try {
+    const res  = await fetch('/api/courses');
+    const data = await res.json();
+    const top = data.sort((a, b) => b.rating - a.rating).slice(0, 4);
+    list.innerHTML = top.map(c => `
+      <div style="display:flex;align-items:center;gap:14px;padding:14px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;transition:all 0.2s"
+           onmouseenter="this.style.borderColor='rgba(124,58,237,0.4)'"
+           onmouseleave="this.style.borderColor='var(--border)'">
+        <div style="font-size:2rem;width:40px;text-align:center;flex-shrink:0">
+          ${ {Python:'🐍',Machine:'🤖',Deep:'🧠',Web:'🌐',Full:'💻',React:'⚛️',Data:'📊',IoT:'📡',DSA:'🏆',Cyber:'🔐',Android:'📱',Cloud:'☁️',Natural:'🗣️',Digital:'📡',Embedded:'🔧',Robotics:'🤖',OS:'💾',DBMS:'🗄️',Network:'🔗',C:'⚙️'}[c.title.split(' ')[0]] || '📘' }
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:0.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.title}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">${c.platform} · ${c.level}</div>
+        </div>
+        <div style="font-size:0.82rem;color:#fbbf24;font-weight:700;flex-shrink:0">★ ${c.rating}</div>
+      </div>
+    `).join('');
+  } catch {
+    list.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;padding:12px">Failed to load courses.</p>';
+  }
+}
+
+function quickRecommend(interest) {
+  activateSection('recommendations');
+  setTimeout(() => {
+    document.querySelectorAll('.interest-chip').forEach(chip => {
+      chip.classList.toggle('selected', chip.dataset.interest === interest);
+    });
+  }, 100);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadOverviewCourses();
+});
+</script>
+
+</body>
+</html>
